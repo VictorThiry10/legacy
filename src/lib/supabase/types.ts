@@ -29,9 +29,12 @@ export type Database = {
         [FK<"cap_adjustments_team_id_fkey", "team_id", "teams">]
       >;
       draft_picks: Table<
-        { id: string; original_team: string; picked_at: string | null; player_id: string | null; slot: number | null; team_id: string; year: number },
-        { id?: string; original_team: string; picked_at?: string | null; player_id?: string | null; slot?: number | null; team_id: string; year: number },
+        { id: string; original_team: string; picked_at: string | null; player_id: string | null; protect_swap: number | null; protect_top: number | null; slot: number | null; team_id: string; year: number },
+        { id?: string; original_team: string; picked_at?: string | null; player_id?: string | null; protect_swap?: number | null; protect_top?: number | null; slot?: number | null; team_id: string; year: number },
         [FK<"draft_picks_original_team_fkey", "original_team", "teams">, FK<"draft_picks_team_id_fkey", "team_id", "teams">, FK<"draft_picks_player_id_fkey", "player_id", "players">]
+      >;
+      pick_swaps: Table<{ team_id: string; with_team: string; year: number }, { team_id: string; with_team: string; year: number },
+        [FK<"pick_swaps_team_id_fkey", "team_id", "teams">, FK<"pick_swaps_with_team_fkey", "with_team", "teams">]
       >;
       rookie_lotteries: Table<{ drawn_at: string; odds: Json; year: number }, { drawn_at?: string; odds: Json; year: number }>;
       conference_views: Table<{ season: number; seen_at: string; team_id: string }, { season: number; seen_at?: string; team_id: string },

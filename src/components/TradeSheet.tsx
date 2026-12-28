@@ -2,6 +2,7 @@ import { money } from "@/lib/rules";
 import { headshot } from "@/lib/names";
 import type { RosterPlayer } from "@/lib/roster";
 import type { Pick } from "@/lib/picks";
+import { pickSub } from "@/lib/pick-terms";
 import TeamAvatar from "./TeamAvatar";
 import type { Look } from "@/lib/team-look";
 import { TradeIcon } from "./PendingRow";
@@ -86,7 +87,7 @@ function Half({ team, edge, label, players, picks }: { team: Look; edge: string;
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg/[0.06] text-muted"><PickIcon /></span>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block truncate text-[15px] font-medium">{p.year} rookie pick</span>
-            <span className="block truncate text-[11px] text-muted">{p.original.name}</span>
+            <span className="block truncate text-[11px] text-muted">{pickSub(p)}</span>
           </span>
         </div>
       ))}
