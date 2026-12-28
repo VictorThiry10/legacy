@@ -5,6 +5,7 @@ import { getSettings, teamSummaries } from "@/lib/league";
 import { rosters, type RosterPlayer } from "@/lib/roster";
 import { preview } from "@/lib/trades";
 import { picksOf, type Pick } from "@/lib/picks";
+import { pickSub } from "@/lib/pick-terms";
 import { money, yearsLeft } from "@/lib/rules";
 import { load } from "@/lib/guard";
 import Slide, { BACK } from "@/components/Slide";
@@ -121,20 +122,24 @@ function PlayerPick({ p, season, name, checked }: { p: RosterPlayer; season: num
   );
 }
 
-// One draft pick with the same blue add box as a player.
+// One draft pick with the same blue add box as a player. A pick tied to a swap right shows without the box.
 function PickPick({ pick, name, checked }: { pick: Pick; name: string; checked: boolean }) {
   return (
     <li className="border-b border-line/60 last:border-b-0">
-      <label className="flex cursor-pointer items-center gap-3 px-4 py-2.5">
-        <input type="checkbox" name={name} value={pick.id} defaultChecked={checked} className="peer sr-only" />
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-blue text-lg font-bold leading-none text-blue transition-colors peer-checked:bg-blue-fill peer-checked:text-white peer-checked:[&>.plus]:hidden peer-checked:[&>.tick]:inline peer-focus-visible:ring-2 peer-focus-visible:ring-blue/40">
-          <span className="plus">+</span>
-          <span className="tick hidden text-base">✓</span>
-        </span>
+      <label className={`flex items-center gap-3 px-4 py-2.5 ${pick.locked ? "opacity-50" : "cursor-pointer"}`}>
+        {pick.locked ? <span className="h-8 w-8 shrink-0" /> : (
+          <>
+            <input type="checkbox" name={name} value={pick.id} defaultChecked={checked} className="peer sr-only" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-blue text-lg font-bold leading-none text-blue transition-colors peer-checked:bg-blue-fill peer-checked:text-white peer-checked:[&>.plus]:hidden peer-checked:[&>.tick]:inline peer-focus-visible:ring-2 peer-focus-visible:ring-blue/40">
+              <span className="plus">+</span>
+              <span className="tick hidden text-base">✓</span>
+            </span>
+          </>
+        )}
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg/[0.06] text-muted"><PickIcon /></span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[15px] font-medium">{pick.year} rookie pick</span>
-          <span className="block truncate text-[11px] text-muted">{pick.original.name}</span>
+          <span className="block truncate text-[11px] text-muted">{[pickSub(pick), pick.locked].filter(Boolean).join(" · ")}</span>
         </span>
       </label>
     </li>

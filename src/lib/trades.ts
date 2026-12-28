@@ -30,6 +30,8 @@ async function pick(teamId: string, contractIds: string[]): Promise<RosterPlayer
 async function held(side: TradeSide, all: Pick[]): Promise<Pick[]> {
   const out = (side.picks ?? []).map((id) => all.find((p) => p.id === id && p.team_id === side.teamId));
   if (out.some((p) => !p)) throw new Error("Some of those draft picks have changed hands.");
+  const stuck = (out as Pick[]).find((p) => p.locked);
+  if (stuck) throw new Error(`The ${pickName(stuck)} can't be traded: it is tied to a swap right.`);
   return out as Pick[];
 }
 
